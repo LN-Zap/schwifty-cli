@@ -7,8 +7,6 @@
     pkgs.jq
     pkgs.tree
     pkgs.stdenv.cc.cc.lib
-  ] ++ lib.optionals pkgs.stdenv.isLinux [
-    pkgs.libstdcxx5
   ];
 
   enterTest = ''
@@ -23,6 +21,7 @@
   # https://devenv.sh/languages/
   languages.python = {
     enable = true;
+    package = pkgs.python311;
     venv.enable = true;
     venv.requirements = ./requirements.txt;
   };
